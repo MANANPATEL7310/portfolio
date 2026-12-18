@@ -2,6 +2,10 @@ import type { CertificatesSectionData } from '@/types'
 
 export const certificatesData: CertificatesSectionData = {
   sectionTitle: 'Certificates',
+  viewPdfLabel: 'View PDF',
+  downloadPdfLabel: 'Download PDF',
+  missingPdfLabel:
+    'Certificate PDF not uploaded yet (place PDFs in public/certificates/ or import from @/assets/certificates/).',
   items: [
     {
       id: 'cert-fullstack',
@@ -9,8 +13,9 @@ export const certificatesData: CertificatesSectionData = {
       issuer: 'Meta / Coursera',
       locationOrPlatform: 'Online',
       issueDate: '2025',
+      pdfUrl: null,
+      fileName: 'fullstack-web-development.pdf',
       credentialUrl: 'https://coursera.org',
-      imageUrl: null,
     },
     {
       id: 'cert-typescript',
@@ -18,8 +23,9 @@ export const certificatesData: CertificatesSectionData = {
       issuer: 'Frontend Masters',
       locationOrPlatform: 'Online',
       issueDate: '2025',
+      pdfUrl: null,
+      fileName: 'advanced-typescript-react.pdf',
       credentialUrl: 'https://frontendmasters.com',
-      imageUrl: null,
     },
     {
       id: 'cert-cloud',
@@ -27,8 +33,9 @@ export const certificatesData: CertificatesSectionData = {
       issuer: 'AWS Training',
       locationOrPlatform: 'Online',
       issueDate: '2024',
+      pdfUrl: null,
+      fileName: 'aws-cloud-foundations.pdf',
       credentialUrl: 'https://aws.amazon.com/training',
-      imageUrl: null,
     },
     {
       id: 'cert-dsa',
@@ -36,7 +43,8 @@ export const certificatesData: CertificatesSectionData = {
       issuer: 'Problem Solving Track',
       locationOrPlatform: 'Online',
       issueDate: '2024',
-      imageUrl: null,
+      pdfUrl: null,
+      fileName: 'data-structures-algorithms.pdf',
     },
   ],
 }

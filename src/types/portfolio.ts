@@ -38,7 +38,12 @@ export interface ProfileData {
   metaItems: HeroMetaItem[]
   resume: {
     label: string
-    url: string
+    pdfUrl: string | null
+    fileName: string
+    viewerTitle: string
+    viewPdfLabel: string
+    downloadPdfLabel: string
+    missingPdfLabel: string
   }
   socials: SocialLink[]
 }
@@ -205,13 +210,17 @@ export interface CertificateItem {
   issuer: string
   locationOrPlatform: string
   issueDate: string
+  pdfUrl: string | null
+  fileName: string
   credentialId?: string
   credentialUrl?: string
-  imageUrl?: string | null
 }
 
 export interface CertificatesSectionData {
   sectionTitle: string
+  viewPdfLabel: string
+  downloadPdfLabel: string
+  missingPdfLabel: string
   items: CertificateItem[]
 }
 

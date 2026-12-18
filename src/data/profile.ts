@@ -29,7 +29,13 @@ export const profileData: ProfileData = {
   ],
   resume: {
     label: 'resume',
-    url: '/resume.pdf',
+    // Place your resume file at public/resume.pdf (or import a PDF from @/assets/profile/)
+    pdfUrl: '/resume.pdf',
+    fileName: 'Manan_Patel_Resume.pdf',
+    viewerTitle: 'Resume (PDF)',
+    viewPdfLabel: 'View Resume PDF',
+    downloadPdfLabel: 'Download PDF',
+    missingPdfLabel: 'Resume PDF not uploaded yet (place it at public/resume.pdf).',
   },
   socials: [
     {
