@@ -1,8 +1,11 @@
 import { useState } from 'react'
-import { Badge, Card, PdfViewerModal, SectionHeader } from '@/components/common'
+import { PdfViewerModal } from '@/components/common'
 import {
   CertificatesSection,
+  ContactSection,
+  DsaSection,
   ExperienceSection,
+  GithubContributionsSection,
   HeroSection,
   LearningSection,
   ProjectsSection,
@@ -21,7 +24,7 @@ interface ActivePdfState {
 }
 
 export function HomePage() {
-  const { store, githubState, dsaState } = usePortfolio()
+  const { store } = usePortfolio()
   const [activePdf, setActivePdf] = useState<ActivePdfState | null>(null)
 
   const handleOpenResume = () => {
@@ -49,55 +52,14 @@ export function HomePage() {
   return (
     <>
       <HeroSection onOpenResume={handleOpenResume} />
-
-      {/* Step 5 slot: GitHub Contributions Heatmap */}
-      <section className="portfolio-section" aria-labelledby="github-slot-heading">
-        <SectionHeader
-          title={store.github.sectionTitle}
-          headingId="github-slot-heading"
-        />
-        <Card>
-          <p className="portfolio-body-text">
-            {githubState.data.totalContributions} {store.github.totalSuffix}{' '}
-            <Badge variant="accent">{githubState.status}</Badge>
-          </p>
-        </Card>
-      </section>
-
+      <GithubContributionsSection />
       <ExperienceSection />
-
       <TechStackSection />
-
-      {/* Step 5 slot: LeetCode DSA Stats */}
-      <section className="portfolio-section" aria-labelledby="dsa-slot-heading">
-        <SectionHeader title={store.dsa.sectionTitle} headingId="dsa-slot-heading" />
-        <Card>
-          <p className="portfolio-body-text">
-            {dsaState.data.totalSolved} {store.dsa.cards.solvedUnit} ·{' '}
-            {dsaState.data.streak} {store.dsa.cards.streakUnit}{' '}
-            <Badge variant="accent">{dsaState.status}</Badge>
-          </p>
-        </Card>
-      </section>
-
+      <DsaSection />
       <ProjectsSection />
-
       <LearningSection />
-
       <CertificatesSection onSelectCertificate={handleSelectCertificate} />
-
-      {/* Step 5 slot: Contact Section */}
-      <section className="portfolio-section" aria-labelledby="contact-slot-heading">
-        <SectionHeader
-          title={store.contact.sectionTitle}
-          headingId="contact-slot-heading"
-          actionLabel="Open contact page"
-          actionTo="/contact"
-        />
-        <p className="portfolio-muted-text">
-          Contact cards & Web3Forms submission will be wired in Step 5.
-        </p>
-      </section>
+      <ContactSection />
 
       <PdfViewerModal
         isOpen={activePdf !== null}
