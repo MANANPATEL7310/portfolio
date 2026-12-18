@@ -286,4 +286,56 @@
   .portfolio-heatmap-cell[data-level='4'] {
     background-color: var(--palette-heatmap-4);
   }
+
+  /* Navigation Links */
+  .portfolio-nav-link {
+    @apply relative inline-flex items-center px-2.5 py-1.5 rounded-sm text-xs font-medium text-secondary;
+    transition:
+      color var(--token-transition-fast),
+      background-color var(--token-transition-fast);
+  }
+
+  .portfolio-nav-link:hover {
+    @apply text-primary bg-card;
+  }
+
+  .portfolio-nav-link-active {
+    @apply text-primary font-semibold;
+  }
+
+  .portfolio-nav-link-active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.625rem;
+    inset-block-end: 0.125rem;
+    border-block-end: var(--token-focus-width) solid var(--palette-accent);
+  }
+
+  /* Accessible Scrollable Tablist */
+  .portfolio-tablist {
+    @apply flex items-center gap-2 overflow-x-auto pb-1;
+  }
+
+  /* Native Modal Dialog & PDF Frame */
+  .portfolio-modal {
+    @apply m-auto w-full bg-section text-primary border border-border rounded-lg shadow-elevated p-0;
+    max-width: min(var(--token-modal-max-w), calc(100dvw - 2 * var(--token-page-gutter)));
+    max-height: var(--token-modal-max-h);
+  }
+
+  .portfolio-modal:modal {
+    overscroll-behavior: contain;
+  }
+
+  .portfolio-modal::backdrop {
+    background-color: var(--palette-overlay);
+    backdrop-filter: blur(var(--token-overlay-blur));
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .portfolio-pdf-frame {
+    @apply w-full rounded-md border border-border bg-card;
+    height: var(--token-pdf-frame-h);
+  }
 }
