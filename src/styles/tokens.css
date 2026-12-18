@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Centralized Design Tokens
+   Single source of truth for Light & Dark palettes, typography, spacing,
+   radii, borders, shadows, and motion. Do not hardcode CSS values elsewhere.
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Palette (Dark Mode) */
+  --palette-bg-main: #191815;
+  --palette-bg-section: #24211D;
+  --palette-bg-card: #2A2620;
+  --palette-bg-input: #322D26;
+  --palette-border: #3D3830;
+
+  --palette-text-primary: #F8F3EA;
+  --palette-text-secondary: #DAD1C3;
+  --palette-text-muted: #B8AD9E;
+
+  --palette-accent: #E0AD6D;
+  --palette-btn-hover: #EDBE84;
+  --palette-btn-pressed: #CC9654;
+  --palette-btn-text: #241B11;
+  --palette-link: #E8B67A;
+  --palette-focus-outline: #F6C384;
+
+  --palette-success: #93D5A7;
+  --palette-error: #FFA99D;
+  --palette-warning: #F0C47B;
+
+  /* Derived Surface & Heatmap Tokens */
+  --palette-border-hover: color-mix(in srgb, var(--palette-accent) 45%, var(--palette-border));
+  --palette-accent-soft: color-mix(in srgb, var(--palette-accent) 16%, transparent);
+  --palette-success-soft: color-mix(in srgb, var(--palette-success) 16%, transparent);
+  --palette-error-soft: color-mix(in srgb, var(--palette-error) 16%, transparent);
+  --palette-warning-soft: color-mix(in srgb, var(--palette-warning) 16%, transparent);
+
+  --palette-heatmap-0: var(--palette-bg-input);
+  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 28%, var(--palette-bg-card));
+  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 52%, var(--palette-bg-card));
+  --palette-heatmap-3: color-mix(in srgb, var(--palette-accent) 76%, var(--palette-bg-card));
+  --palette-heatmap-4: var(--palette-accent);
+
+  --palette-shadow-section: 0 1px 2px color-mix(in srgb, var(--palette-bg-main) 65%, transparent);
+  --palette-shadow-card: 0 1px 2px color-mix(in srgb, var(--palette-bg-main) 50%, transparent);
+  --palette-shadow-elevated: 0 10px 28px -8px color-mix(in srgb, var(--palette-bg-main) 80%, transparent);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Palette (Light Mode) */
+  --palette-bg-main: #F8F4EB;
+  --palette-bg-section: #FFFFFF;
+  --palette-bg-card: #FCFBF8;
+  --palette-bg-input: #EFE8DC;
+  --palette-border: #E7E0D5;
+
+  --palette-text-primary: #211E19;
+  --palette-text-secondary: #514A40;
+  --palette-text-muted: #706558;
+
+  --palette-accent: #A26832;
+  --palette-btn-hover: #895325;
+  --palette-btn-pressed: #70411D;
+  --palette-btn-text: #FFFFFF;
+  --palette-link: #875122;
+  --palette-focus-outline: #824717;
+
+  --palette-success: #286343;
+  --palette-error: #A33427;
+  --palette-warning: #815115;
+
+  /* Derived Surface & Heatmap Tokens */
+  --palette-border-hover: color-mix(in srgb, var(--palette-accent) 40%, var(--palette-border));
+  --palette-accent-soft: color-mix(in srgb, var(--palette-accent) 12%, transparent);
+  --palette-success-soft: color-mix(in srgb, var(--palette-success) 12%, transparent);
+  --palette-error-soft: color-mix(in srgb, var(--palette-error) 12%, transparent);
+  --palette-warning-soft: color-mix(in srgb, var(--palette-warning) 12%, transparent);
+
+  --palette-heatmap-0: var(--palette-bg-input);
+  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 26%, var(--palette-bg-card));
+  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 50%, var(--palette-bg-card));
+  --palette-heatmap-3: color-mix(in srgb, var(--palette-accent) 75%, var(--palette-bg-card));
+  --palette-heatmap-4: var(--palette-accent);
+
+  --palette-shadow-section: 0 1px 3px color-mix(in srgb, var(--palette-text-primary) 6%, transparent);
+  --palette-shadow-card: 0 1px 2px color-mix(in srgb, var(--palette-text-primary) 4%, transparent);
+  --palette-shadow-elevated: 0 10px 28px -8px color-mix(in srgb, var(--palette-text-primary) 12%, transparent);
+}
+
+:root {
+  /* Typography */
+  --token-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --token-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --token-text-badge: 0.6875rem;
+
+  /* Layout & Spacing */
+  --token-container-max: 62rem;
+  --token-nav-height: 4rem;
+  --token-page-gutter: 1.25rem;
+  --token-section-gap: 1.5rem;
+  --token-section-padding: 1.5rem;
+  --token-card-padding: 1rem;
+  --token-scrollbar-size: 0.5rem;
+
+  /* Radii */
+  --token-radius-heatmap: 2px;
+  --token-radius-xs: 0.25rem;
+  --token-radius-sm: 0.5rem;
+  --token-radius-md: 0.75rem;
+  --token-radius-lg: 1rem;
+  --token-radius-xl: 1.25rem;
+  --token-radius-pill: 9999px;
+
+  /* Borders & Focus */
+  --token-border-width: 1px;
+  --token-focus-width: 2px;
+  --token-focus-offset: 2px;
+
+  /* Motion */
+  --token-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --token-transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}

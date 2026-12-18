@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Tailwind CSS v4 Theme Mapping
+   Uses `@theme inline` so Tailwind utility classes resolve dynamically via CSS
+   custom properties without duplicating or hardcoding design values.
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  /* Semantic Color Utilities */
+  --color-main: var(--palette-bg-main);
+  --color-section: var(--palette-bg-section);
+  --color-card: var(--palette-bg-card);
+  --color-input: var(--palette-bg-input);
+  --color-border: var(--palette-border);
+  --color-border-hover: var(--palette-border-hover);
+
+  --color-primary: var(--palette-text-primary);
+  --color-secondary: var(--palette-text-secondary);
+  --color-muted: var(--palette-text-muted);
+
+  --color-accent: var(--palette-accent);
+  --color-accent-soft: var(--palette-accent-soft);
+  --color-btn-hover: var(--palette-btn-hover);
+  --color-btn-pressed: var(--palette-btn-pressed);
+  --color-btn-text: var(--palette-btn-text);
+  --color-link: var(--palette-link);
+  --color-focus: var(--palette-focus-outline);
+
+  --color-success: var(--palette-success);
+  --color-success-soft: var(--palette-success-soft);
+  --color-error: var(--palette-error);
+  --color-error-soft: var(--palette-error-soft);
+  --color-warning: var(--palette-warning);
+  --color-warning-soft: var(--palette-warning-soft);
+
+  --color-heatmap-0: var(--palette-heatmap-0);
+  --color-heatmap-1: var(--palette-heatmap-1);
+  --color-heatmap-2: var(--palette-heatmap-2);
+  --color-heatmap-3: var(--palette-heatmap-3);
+  --color-heatmap-4: var(--palette-heatmap-4);
+
+  /* Typography */
+  --font-sans: var(--token-font-sans);
+  --font-mono: var(--token-font-mono);
+
+  /* Radii */
+  --radius-xs: var(--token-radius-xs);
+  --radius-sm: var(--token-radius-sm);
+  --radius-md: var(--token-radius-md);
+  --radius-lg: var(--token-radius-lg);
+  --radius-xl: var(--token-radius-xl);
+  --radius-pill: var(--token-radius-pill);
+
+  /* Shadows */
+  --shadow-section: var(--palette-shadow-section);
+  --shadow-card: var(--palette-shadow-card);
+  --shadow-elevated: var(--palette-shadow-elevated);
+
+  /* Container */
+  --container-portfolio: var(--token-container-max);
+}
