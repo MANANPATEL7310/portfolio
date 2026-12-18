@@ -421,4 +421,159 @@
     border: 0;
     white-space: nowrap;
   }
+
+  /* Markdown Blog Reader (.portfolio-prose + Syntax Highlight + Mermaid) */
+  .portfolio-code-block {
+    @apply my-4 rounded-md border border-border bg-card overflow-hidden;
+  }
+
+  .portfolio-code-header {
+    @apply flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border bg-input/70;
+  }
+
+  .portfolio-code-pre {
+    @apply m-0 p-4 overflow-x-auto text-xs leading-relaxed font-mono text-primary;
+  }
+
+  .portfolio-mermaid-card {
+    @apply my-4 rounded-md border border-border bg-card p-4 overflow-x-auto flex justify-center;
+  }
+
+  .portfolio-mermaid-card svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .portfolio-prose {
+    @apply text-sm leading-relaxed text-secondary;
+  }
+
+  .portfolio-prose > *:first-child {
+    margin-top: 0;
+  }
+
+  .portfolio-prose > *:last-child {
+    margin-bottom: 0;
+  }
+
+  .portfolio-prose h1 {
+    @apply text-xl font-bold tracking-tight text-primary mt-6 mb-3;
+  }
+
+  .portfolio-prose h2 {
+    @apply text-base font-semibold tracking-tight text-primary mt-6 mb-2.5 pb-1.5 border-b border-border;
+  }
+
+  .portfolio-prose h3 {
+    @apply text-sm font-semibold text-primary mt-5 mb-2;
+  }
+
+  .portfolio-prose h4 {
+    @apply text-xs font-semibold uppercase tracking-wide text-muted mt-4 mb-1.5;
+  }
+
+  .portfolio-prose p {
+    @apply my-3 leading-relaxed text-secondary;
+  }
+
+  .portfolio-prose a {
+    @apply text-link font-medium underline underline-offset-4;
+  }
+
+  .portfolio-prose strong {
+    @apply font-semibold text-primary;
+  }
+
+  .portfolio-prose ul {
+    @apply my-3 list-disc pl-5 flex flex-col gap-1.5;
+  }
+
+  .portfolio-prose ol {
+    @apply my-3 list-decimal pl-5 flex flex-col gap-1.5;
+  }
+
+  .portfolio-prose li > input[type='checkbox'] {
+    accent-color: var(--palette-accent);
+    @apply mr-2 align-middle;
+  }
+
+  .portfolio-prose blockquote {
+    @apply my-4 rounded-r-md bg-card py-2.5 px-4 text-secondary italic;
+    border-inline-start: var(--token-prose-blockquote-bar) solid var(--palette-accent);
+  }
+
+  .portfolio-prose hr {
+    @apply my-6 border-0 border-t border-border;
+  }
+
+  .portfolio-prose :not(pre) > code {
+    @apply font-mono text-xs rounded-xs bg-input px-1.5 py-0.5 text-primary border border-border;
+  }
+
+  .portfolio-prose table {
+    @apply w-full border-collapse text-xs text-left;
+  }
+
+  .portfolio-prose th {
+    @apply bg-input font-semibold text-primary px-3 py-2 border border-border;
+  }
+
+  .portfolio-prose td {
+    @apply px-3 py-2 border border-border text-secondary;
+  }
+
+  .portfolio-prose tr:nth-child(even) td {
+    @apply bg-card/60;
+  }
+
+  .portfolio-prose img {
+    @apply my-4 max-w-full rounded-md border border-border;
+  }
+
+  /* Centralized Highlight.js Syntax Token Mapping */
+  .hljs {
+    color: var(--palette-text-primary);
+    background: transparent;
+  }
+
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--palette-text-muted);
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-built_in,
+  .hljs-type,
+  .hljs-meta {
+    color: var(--palette-accent);
+    font-weight: 500;
+  }
+
+  .hljs-string,
+  .hljs-addition,
+  .hljs-attribute,
+  .hljs-selector-attr {
+    color: var(--palette-success);
+  }
+
+  .hljs-number,
+  .hljs-literal,
+  .hljs-variable,
+  .hljs-template-variable {
+    color: var(--palette-warning);
+  }
+
+  .hljs-title,
+  .hljs-section,
+  .hljs-name,
+  .hljs-selector-id,
+  .hljs-selector-class {
+    color: var(--palette-link);
+  }
+
+  .hljs-deletion {
+    color: var(--palette-error);
+  }
 }

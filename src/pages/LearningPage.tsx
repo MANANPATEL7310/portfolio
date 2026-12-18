@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { BookOpen } from 'lucide-react'
+import { ArrowRight, BookOpen } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import {
-  ArticleReaderModal,
   Badge,
   Card,
   SectionHeader,
@@ -9,12 +9,11 @@ import {
   type TabOption,
 } from '@/components/common'
 import { usePortfolio } from '@/hooks'
-import type { LearningArticle } from '@/types'
 
 export function LearningPage() {
   const { store } = usePortfolio()
+  const { pathname } = useLocation()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [activeArticle, setActiveArticle] = useState<LearningArticle | null>(null)
 
   const categoryTabs: TabOption<string>[] = useMemo(() => {
     const unique = Array.from(
@@ -57,10 +56,10 @@ export function LearningPage() {
       >
         {filteredArticles.map((article) => (
           <Card key={article.id} interactive as="article" className="p-0">
-            <button
-              type="button"
-              onClick={() => setActiveArticle(article)}
-              className="w-full text-left p-4 flex flex-col gap-2 cursor-pointer"
+            <Link
+              to={`/learning/${article.slug}`}
+              state={{ from: pathname }}
+              className="w-full p-4 flex flex-col gap-2"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="portfolio-card-title inline-flex items-center gap-2">
@@ -83,17 +82,15 @@ export function LearningPage() {
                     <Badge key={tag}>{tag}</Badge>
                   ))}
                 </div>
-                <span className="portfolio-muted-text">{article.readTime}</span>
+                <span className="portfolio-muted-text inline-flex items-center gap-1">
+                  <span>{article.readTime}</span>
+                  <ArrowRight className="size-3.5" aria-hidden="true" />
+                </span>
               </div>
-            </button>
+            </Link>
           </Card>
         ))}
       </div>
-
-      <ArticleReaderModal
-        article={activeArticle}
-        onClose={() => setActiveArticle(null)}
-      />
     </section>
   )
 }

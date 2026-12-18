@@ -115,6 +115,7 @@
   --token-project-preview-h: 9rem;
   --token-heatmap-cell: 0.6875rem;
   --token-heatmap-gap: 0.1875rem;
+  --token-prose-blockquote-bar: 3px;
 
   /* Radii */
   --token-radius-heatmap: 2px;

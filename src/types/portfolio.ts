@@ -189,6 +189,7 @@ export interface LearningArticle {
   category: string
   tags: string[]
   summary: string
+  markdownUrl: string | null
   content: string[]
   featured: boolean
   externalUrl?: string
@@ -201,6 +202,12 @@ export interface LearningSectionData {
   homeLimit: number
   pageTitle: string
   pageSubtitle: string
+  backToLearningLabel: string
+  backToHomeLabel: string
+  loadingMarkdownLabel: string
+  missingMarkdownLabel: string
+  notFoundTitle: string
+  notFoundSubtitle: string
   items: LearningArticle[]
 }
 

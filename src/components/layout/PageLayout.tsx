@@ -10,6 +10,7 @@ export function PageLayout() {
   const { store } = usePortfolio()
 
   useEffect(() => {
+    if (pathname.startsWith('/learning/')) return
     const pages = store.siteConfig.pages
     const pageMeta =
       pathname in pages ? pages[pathname as RoutePath] : pages['/']

@@ -8,6 +8,13 @@ export const learningData: LearningSectionData = {
   pageTitle: 'Learning & Writing',
   pageSubtitle:
     'Notes on frontend architecture, system design, TypeScript patterns, and problem solving.',
+  backToLearningLabel: 'Back to all writings',
+  backToHomeLabel: 'Back to home',
+  loadingMarkdownLabel: 'Loading article...',
+  missingMarkdownLabel:
+    'Full markdown file not uploaded yet (place .md files inside public/learning/). Showing summary notes below.',
+  notFoundTitle: 'Article Not Found',
+  notFoundSubtitle: 'The writing you requested does not exist in the centralized store.',
   items: [
     {
       id: 'learn-swr-caching',
@@ -19,10 +26,10 @@ export const learningData: LearningSectionData = {
       tags: ['React', 'Caching', 'UX'],
       summary:
         'How pairing localStorage snapshots with background revalidation eliminates loading flicker on slow public APIs.',
+      markdownUrl: '/learning/stale-while-revalidate-client-caching.md',
       content: [
         'Public community APIs can experience cold-starts or intermittent latency. Blocking the UI behind a spinner degrades perceived performance.',
         'By storing the latest response in localStorage with a fetchedAt timestamp and falling back to typed local baseline data, the UI renders instantaneously.',
-        'When the 24-hour TTL expires, a silent background fetch refreshes state and storage without jarring layout shifts.',
       ],
       featured: true,
     },
@@ -36,6 +43,7 @@ export const learningData: LearningSectionData = {
       tags: ['Tailwind v4', 'CSS Variables', 'Theming'],
       summary:
         'Mapping semantic light/dark CSS custom properties into Tailwind utilities for single-source theming.',
+      markdownUrl: '/learning/zero-hardcoded-css-with-tailwind-v4.md',
       content: [
         'Hardcoding hex colors inside components makes theme updates brittle and duplicates styling decisions across dozens of files.',
         'Separating palette tokens into tokens.css and exposing them through Tailwind v4 @theme inline allows runtime [data-theme] switching with zero build-time duplication.',
@@ -52,6 +60,7 @@ export const learningData: LearningSectionData = {
       tags: ['Algorithms', 'LeetCode', 'DP'],
       summary:
         'A practical checklist for turning recursive brute-force solutions into clean bottom-up DP tables.',
+      markdownUrl: '/learning/recognizing-dynamic-programming-states.md',
       content: [
         'Most dynamic programming problems become straightforward once you identify what information is strictly needed at index i.',
         'Start by writing the recurrence cleanly with memoization, verify base cases, and only then optimize space complexity.',
@@ -68,6 +77,7 @@ export const learningData: LearningSectionData = {
       tags: ['TypeScript', 'Architecture'],
       summary:
         'Designing strict domain interfaces before writing components keeps UI and API layers decoupled.',
+      markdownUrl: '/learning/centralized-type-contracts-react.md',
       content: [
         'When types live alongside centralized data modules, refactoring a field immediately surfaces every impacted component at compile time.',
       ],

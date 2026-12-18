@@ -1,5 +1,3 @@
-export { ArticleReaderModal } from './ArticleReaderModal'
-export type { ArticleReaderModalProps } from './ArticleReaderModal'
 export { Badge } from './Badge'
 export type { BadgeProps, BadgeVariant } from './Badge'
 export { Button } from './Button'
