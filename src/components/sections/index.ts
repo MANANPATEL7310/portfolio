@@ -1,0 +1,8 @@
+export { CertificatesSection } from './CertificatesSection'
+export type { CertificatesSectionProps } from './CertificatesSection'
+export { ExperienceSection } from './ExperienceSection'
+export { HeroSection } from './HeroSection'
+export type { HeroSectionProps } from './HeroSection'
+export { LearningSection } from './LearningSection'
+export { ProjectsSection } from './ProjectsSection'
+export { TechStackSection } from './TechStackSection'

@@ -111,6 +111,8 @@
   --token-modal-max-h: 90dvh;
   --token-pdf-frame-h: 70dvh;
   --token-overlay-blur: 4px;
+  --token-avatar-size: 9.5rem;
+  --token-project-preview-h: 9rem;
 
   /* Radii */
   --token-radius-heatmap: 2px;

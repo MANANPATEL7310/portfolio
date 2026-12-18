@@ -338,4 +338,30 @@
     @apply w-full rounded-md border border-border bg-card;
     height: var(--token-pdf-frame-h);
   }
+
+  /* Hero Avatar & Project Preview */
+  .portfolio-avatar-frame {
+    @apply rounded-lg border border-border bg-card overflow-hidden flex items-center justify-center shrink-0;
+    width: var(--token-avatar-size);
+    height: var(--token-avatar-size);
+  }
+
+  .portfolio-project-preview {
+    @apply w-full rounded-sm border border-border bg-input/60 overflow-hidden flex items-center justify-center;
+    height: var(--token-project-preview-h);
+  }
+
+  .portfolio-tech-tile {
+    @apply bg-card border border-border rounded-md shadow-card flex flex-col items-center justify-center gap-2.5 py-5 px-3 text-center;
+    transition:
+      background-color var(--token-transition-fast),
+      border-color var(--token-transition-fast),
+      transform var(--token-transition-fast),
+      box-shadow var(--token-transition-fast);
+  }
+
+  .portfolio-tech-tile:hover {
+    border-color: var(--palette-border-hover);
+    box-shadow: var(--palette-shadow-elevated);
+  }
 }

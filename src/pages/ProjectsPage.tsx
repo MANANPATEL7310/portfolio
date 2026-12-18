@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Badge, Card, SectionHeader, Tabs } from '@/components/common'
+import { Card, ProjectCard, SectionHeader, Tabs } from '@/components/common'
 import { usePortfolio } from '@/hooks'
 import type { ProjectCategory } from '@/types'
 
@@ -13,10 +13,11 @@ export function ProjectsPage() {
   }, [selectedCategory, store.projects.items])
 
   return (
-    <section className="portfolio-section">
+    <section className="portfolio-section" aria-labelledby="all-projects-heading">
       <SectionHeader
         title={store.projects.pageTitle}
         subtitle={store.projects.pageSubtitle}
+        headingId="all-projects-heading"
       />
 
       <Tabs
@@ -25,27 +26,30 @@ export function ProjectsPage() {
         onChange={setSelectedCategory}
         ariaLabel="Filter projects by category"
         idPrefix="projects-filter"
-        className="mb-4"
+        className="mb-5"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project) => (
-          <Card key={project.id} interactive className="flex flex-col gap-3">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="portfolio-card-title">{project.title}</h3>
-              <Badge>{project.year}</Badge>
-            </div>
-            <p className="portfolio-muted-text flex-1">{project.summary}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <Badge key={tag} variant="accent">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-          </Card>
-        ))}
-      </div>
+      {filteredProjects.length > 0 ? (
+        <div
+          role="tabpanel"
+          aria-labelledby={`projects-filter-tab-${selectedCategory}`}
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredProjects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              showFullDescription
+            />
+          ))}
+        </div>
+      ) : (
+        <Card className="text-center py-10">
+          <p className="portfolio-muted-text">
+            No projects found in this category yet.
+          </p>
+        </Card>
+      )}
     </section>
   )
 }

@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { FileText } from 'lucide-react'
+import { Badge, Card, PdfViewerModal, SectionHeader } from '@/components/common'
 import {
-  Badge,
-  Button,
-  Card,
-  PdfViewerModal,
-  SectionHeader,
-} from '@/components/common'
+  CertificatesSection,
+  ExperienceSection,
+  HeroSection,
+  LearningSection,
+  ProjectsSection,
+  TechStackSection,
+} from '@/components/sections'
 import { usePortfolio } from '@/hooks'
+import type { CertificateItem } from '@/types'
 
 interface ActivePdfState {
   title: string
@@ -22,7 +24,7 @@ export function HomePage() {
   const { store, githubState, dsaState } = usePortfolio()
   const [activePdf, setActivePdf] = useState<ActivePdfState | null>(null)
 
-  const openResumePdf = () => {
+  const handleOpenResume = () => {
     setActivePdf({
       title: store.profile.resume.viewerTitle,
       subtitle: store.profile.name,
@@ -33,24 +35,27 @@ export function HomePage() {
     })
   }
 
+  const handleSelectCertificate = (cert: CertificateItem) => {
+    setActivePdf({
+      title: cert.title,
+      subtitle: `${cert.issuer} · ${cert.issueDate}`,
+      pdfUrl: cert.pdfUrl,
+      fileName: cert.fileName,
+      downloadLabel: store.certificates.downloadPdfLabel,
+      missingPdfMessage: store.certificates.missingPdfLabel,
+    })
+  }
+
   return (
     <>
-      <section className="portfolio-section">
-        <SectionHeader
-          title={store.profile.sectionTitle}
-          subtitle={`${store.profile.name} · ${store.profile.role}`}
-        />
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="portfolio-body-text max-w-2xl">{store.profile.aboutBio}</p>
-          <Button variant="primary" onClick={openResumePdf}>
-            <FileText className="size-3.5" aria-hidden="true" />
-            <span>{store.profile.resume.viewPdfLabel}</span>
-          </Button>
-        </div>
-      </section>
+      <HeroSection onOpenResume={handleOpenResume} />
 
-      <section className="portfolio-section">
-        <SectionHeader title={store.github.sectionTitle} />
+      {/* Step 5 slot: GitHub Contributions Heatmap */}
+      <section className="portfolio-section" aria-labelledby="github-slot-heading">
+        <SectionHeader
+          title={store.github.sectionTitle}
+          headingId="github-slot-heading"
+        />
         <Card>
           <p className="portfolio-body-text">
             {githubState.data.totalContributions} {store.github.totalSuffix}{' '}
@@ -59,27 +64,13 @@ export function HomePage() {
         </Card>
       </section>
 
-      <section className="portfolio-section">
-        <SectionHeader title="Experience & Tech Stack" />
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Card>
-            <p className="portfolio-card-title">Education & Work</p>
-            <p className="portfolio-muted-text mt-1">
-              {store.experience.items.length} centralized entries configured
-            </p>
-          </Card>
-          <Card>
-            <p className="portfolio-card-title">{store.techStack.sectionTitle}</p>
-            <p className="portfolio-muted-text mt-1">
-              {store.techStack.tabs.length} categories · {store.techStack.items.length}{' '}
-              skills
-            </p>
-          </Card>
-        </div>
-      </section>
+      <ExperienceSection />
 
-      <section className="portfolio-section">
-        <SectionHeader title={store.dsa.sectionTitle} />
+      <TechStackSection />
+
+      {/* Step 5 slot: LeetCode DSA Stats */}
+      <section className="portfolio-section" aria-labelledby="dsa-slot-heading">
+        <SectionHeader title={store.dsa.sectionTitle} headingId="dsa-slot-heading" />
         <Card>
           <p className="portfolio-body-text">
             {dsaState.data.totalSolved} {store.dsa.cards.solvedUnit} ·{' '}
@@ -89,67 +80,22 @@ export function HomePage() {
         </Card>
       </section>
 
-      <section className="portfolio-section">
-        <SectionHeader
-          title={store.projects.sectionTitle}
-          actionLabel={store.projects.viewAllLabel}
-          actionTo={store.projects.viewAllPath}
-        />
-        <p className="portfolio-muted-text">
-          Showing top {store.projects.homeLimit} featured projects (Step 4).
-        </p>
-      </section>
+      <ProjectsSection />
 
-      <section className="portfolio-section">
-        <SectionHeader
-          title={store.learning.sectionTitle}
-          actionLabel={store.learning.viewAllLabel}
-          actionTo={store.learning.viewAllPath}
-        />
-        <p className="portfolio-muted-text">
-          Showing top {store.learning.homeLimit} featured writings (Step 4).
-        </p>
-      </section>
+      <LearningSection />
 
-      <section className="portfolio-section">
-        <SectionHeader title={store.certificates.sectionTitle} />
-        <div className="grid gap-3 sm:grid-cols-2">
-          {store.certificates.items.map((cert) => (
-            <Card key={cert.id} interactive className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="portfolio-card-title truncate">{cert.title}</p>
-                <p className="portfolio-muted-text">
-                  {cert.issuer} · {cert.issueDate}
-                </p>
-              </div>
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  setActivePdf({
-                    title: cert.title,
-                    subtitle: `${cert.issuer} · ${cert.issueDate}`,
-                    pdfUrl: cert.pdfUrl,
-                    fileName: cert.fileName,
-                    downloadLabel: store.certificates.downloadPdfLabel,
-                    missingPdfMessage: store.certificates.missingPdfLabel,
-                  })
-                }
-              >
-                {store.certificates.viewPdfLabel}
-              </Button>
-            </Card>
-          ))}
-        </div>
-      </section>
+      <CertificatesSection onSelectCertificate={handleSelectCertificate} />
 
-      <section className="portfolio-section">
+      {/* Step 5 slot: Contact Section */}
+      <section className="portfolio-section" aria-labelledby="contact-slot-heading">
         <SectionHeader
           title={store.contact.sectionTitle}
+          headingId="contact-slot-heading"
           actionLabel="Open contact page"
           actionTo="/contact"
         />
         <p className="portfolio-muted-text">
-          Contact cards & Web3Forms form ready for Step 5.
+          Contact cards & Web3Forms submission will be wired in Step 5.
         </p>
       </section>
 
