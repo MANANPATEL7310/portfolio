@@ -31,7 +31,7 @@ export const profileData: ProfileData = {
   resume: {
     label: 'resume',
     // Place your resume file at public/resume.pdf (or import a PDF from @/assets/profile/)
-    pdfUrl: '/resume.pdf',
+    pdfUrl: '/Manan-resume.pdf',
     fileName: 'Manan_Patel_Resume.pdf',
     viewerTitle: 'Resume (PDF)',
     viewPdfLabel: 'View Resume PDF',
