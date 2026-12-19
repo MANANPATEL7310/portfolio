@@ -54,10 +54,13 @@ export function ContactSection({ usePageHeading = false }: ContactSectionProps) 
         headingId={headingId}
       />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-3">
+      <div className="grid gap-4 md:grid-cols-2 md:items-stretch">
+        <div className="flex h-full flex-col justify-between gap-4">
           {contact.infoCards.map((card) => (
-            <Card key={card.id} className="flex flex-col gap-1.5">
+            <Card
+              key={card.id}
+              className="flex flex-1 flex-col justify-center gap-1.5"
+            >
               <div className="flex items-center gap-2">
                 <ContactCardIcon id={card.id} />
                 <h3 className="portfolio-card-title text-xs">{card.title}</h3>
@@ -92,7 +95,7 @@ export function ContactSection({ usePageHeading = false }: ContactSectionProps) 
           ))}
         </div>
 
-        <Card>
+        <Card className="flex h-full flex-col">
           <h3 id={formHeadingId} className="portfolio-card-title capitalize mb-3">
             {formConfig.title}
           </h3>

@@ -11,13 +11,13 @@ export const contactData: ContactSectionData = {
     {
       id: 'email',
       title: 'Email',
-      value: 'mananpatel@example.com',
-      href: 'mailto:mananpatel@example.com',
+      value: 'mananpatel7310@gmail.com',
+      href: 'mailto:mananpatel7310@gmail.com',
     },
     {
       id: 'location',
       title: 'Location',
-      value: 'Gujarat, India',
+      value: 'Ahmedabad, Gujarat, India',
     },
     {
       id: 'socials',
