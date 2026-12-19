@@ -1,9 +1,10 @@
 import type { ProfileData } from '@/types'
+import profileAvatar from '@/assets/profile/Passport-size-professional.png'
 
 export const profileData: ProfileData = {
   name: 'Manan Patel',
   role: 'Full-Stack Developer',
-  avatarUrl: null,
+  avatarUrl: profileAvatar,
   avatarAlt: 'Manan Patel portrait',
   sectionTitle: 'Hero Section',
   aboutTitle: 'about me',

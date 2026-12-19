@@ -8,7 +8,7 @@ export const dsaData: DsaSectionData = {
   profileUrl: leetcodeUsername
     ? `https://leetcode.com/u/${leetcodeUsername}/`
     : 'https://leetcode.com/',
-  apiEndpointBase: 'https://leetcode-stats-api.herokuapp.com',
+  apiEndpointBase: 'https://leetcode-api-faisalshohag.vercel.app',
   cards: {
     solvedTitle: 'LeetCode',
     solvedUnit: 'Solved',
