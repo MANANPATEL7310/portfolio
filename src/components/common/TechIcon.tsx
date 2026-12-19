@@ -63,8 +63,10 @@ export interface TechIconProps {
 
 export function TechIcon({ iconKey, className = 'size-6' }: TechIconProps) {
   const Icon = TECH_ICON_MAP[iconKey]
+  const classes = `portfolio-tech-icon ${className}`.trim()
+
   if (!Icon) {
-    return <Code2 className={className} aria-hidden="true" />
+    return <Code2 data-tech={iconKey} className={classes} aria-hidden="true" />
   }
-  return <Icon className={className} aria-hidden="true" />
+  return <Icon data-tech={iconKey} className={classes} aria-hidden="true" />
 }

@@ -45,7 +45,7 @@ export function TechStackSection() {
       >
         {filteredItems.map((tech) => (
           <div key={tech.id} className="portfolio-tech-tile">
-            <TechIcon iconKey={tech.iconKey} className="size-7 text-accent" />
+            <TechIcon iconKey={tech.iconKey} className="size-7" />
             <span className="portfolio-card-title text-xs">{tech.name}</span>
           </div>
         ))}

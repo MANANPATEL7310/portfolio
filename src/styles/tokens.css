@@ -38,10 +38,37 @@
   --palette-warning-soft: color-mix(in srgb, var(--palette-warning) 16%, transparent);
 
   --palette-heatmap-0: var(--palette-bg-input);
-  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 28%, var(--palette-bg-card));
-  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 52%, var(--palette-bg-card));
-  --palette-heatmap-3: color-mix(in srgb, var(--palette-accent) 76%, var(--palette-bg-card));
+  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 34%, var(--palette-bg-card));
+  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 56%, var(--palette-bg-card));
+  --palette-heatmap-3: color-mix(in srgb, var(--palette-accent) 78%, var(--palette-bg-card));
   --palette-heatmap-4: var(--palette-accent);
+
+  /* Tech Stack Brand Colors (Dark Mode) */
+  --brand-react: #61DAFB;
+  --brand-typescript: #3178C6;
+  --brand-nextjs: var(--palette-text-primary);
+  --brand-tailwind: #38BDF8;
+  --brand-javascript: #F7DF1E;
+  --brand-html5: #E34F26;
+  --brand-css3: #60A5FA;
+  --brand-vite: #A78BFA;
+  --brand-nodejs: #5FA04E;
+  --brand-express: var(--palette-text-primary);
+  --brand-python: #4B8BBE;
+  --brand-fastapi: #10B981;
+  --brand-graphql: #E535AB;
+  --brand-postgresql: #60A5FA;
+  --brand-mongodb: #47A248;
+  --brand-redis: #EF4444;
+  --brand-prisma: var(--palette-text-primary);
+  --brand-docker: #2496ED;
+  --brand-git: #F05032;
+  --brand-githubactions: #3B82F6;
+  --brand-linux: var(--palette-text-primary);
+  --brand-pytorch: #EE4C2C;
+  --brand-scikitlearn: #F7931E;
+  --brand-langchain: #4ADE80;
+  --brand-huggingface: #FFD21E;
 
   --palette-shadow-section: 0 1px 2px color-mix(in srgb, var(--palette-bg-main) 65%, transparent);
   --palette-shadow-card: 0 1px 2px color-mix(in srgb, var(--palette-bg-main) 50%, transparent);
@@ -81,11 +108,38 @@
   --palette-error-soft: color-mix(in srgb, var(--palette-error) 12%, transparent);
   --palette-warning-soft: color-mix(in srgb, var(--palette-warning) 12%, transparent);
 
-  --palette-heatmap-0: var(--palette-bg-input);
-  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 26%, var(--palette-bg-card));
-  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 50%, var(--palette-bg-card));
-  --palette-heatmap-3: color-mix(in srgb, var(--palette-accent) 75%, var(--palette-bg-card));
-  --palette-heatmap-4: var(--palette-accent);
+  --palette-heatmap-0: color-mix(in srgb, var(--palette-border) 55%, var(--palette-bg-card));
+  --palette-heatmap-1: color-mix(in srgb, var(--palette-accent) 44%, var(--palette-bg-card));
+  --palette-heatmap-2: color-mix(in srgb, var(--palette-accent) 70%, var(--palette-bg-card));
+  --palette-heatmap-3: var(--palette-accent);
+  --palette-heatmap-4: var(--palette-btn-pressed);
+
+  /* Tech Stack Brand Colors (Light Mode — tuned for crisp contrast) */
+  --brand-react: #0891B2;
+  --brand-typescript: #2563EB;
+  --brand-nextjs: var(--palette-text-primary);
+  --brand-tailwind: #0284C7;
+  --brand-javascript: #CA8A04;
+  --brand-html5: #E34F26;
+  --brand-css3: #264DE4;
+  --brand-vite: #7C3AED;
+  --brand-nodejs: #16A34A;
+  --brand-express: var(--palette-text-primary);
+  --brand-python: #2563EB;
+  --brand-fastapi: #059669;
+  --brand-graphql: #D6249F;
+  --brand-postgresql: #336791;
+  --brand-mongodb: #15803D;
+  --brand-redis: #DC2626;
+  --brand-prisma: var(--palette-text-primary);
+  --brand-docker: #0284C7;
+  --brand-git: #E44D26;
+  --brand-githubactions: #2563EB;
+  --brand-linux: var(--palette-text-primary);
+  --brand-pytorch: #EE4C2C;
+  --brand-scikitlearn: #D97706;
+  --brand-langchain: #15803D;
+  --brand-huggingface: #CA8A04;
 
   --palette-shadow-section: 0 1px 3px color-mix(in srgb, var(--palette-text-primary) 6%, transparent);
   --palette-shadow-card: 0 1px 2px color-mix(in srgb, var(--palette-text-primary) 4%, transparent);

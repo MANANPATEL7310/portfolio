@@ -431,6 +431,36 @@
     }
   }
 
+  .portfolio-tech-icon {
+    color: var(--palette-accent);
+  }
+
+  .portfolio-tech-icon[data-tech='react'] { color: var(--brand-react); }
+  .portfolio-tech-icon[data-tech='typescript'] { color: var(--brand-typescript); }
+  .portfolio-tech-icon[data-tech='nextjs'] { color: var(--brand-nextjs); }
+  .portfolio-tech-icon[data-tech='tailwind'] { color: var(--brand-tailwind); }
+  .portfolio-tech-icon[data-tech='javascript'] { color: var(--brand-javascript); }
+  .portfolio-tech-icon[data-tech='html5'] { color: var(--brand-html5); }
+  .portfolio-tech-icon[data-tech='css3'] { color: var(--brand-css3); }
+  .portfolio-tech-icon[data-tech='vite'] { color: var(--brand-vite); }
+  .portfolio-tech-icon[data-tech='nodejs'] { color: var(--brand-nodejs); }
+  .portfolio-tech-icon[data-tech='express'] { color: var(--brand-express); }
+  .portfolio-tech-icon[data-tech='python'] { color: var(--brand-python); }
+  .portfolio-tech-icon[data-tech='fastapi'] { color: var(--brand-fastapi); }
+  .portfolio-tech-icon[data-tech='graphql'] { color: var(--brand-graphql); }
+  .portfolio-tech-icon[data-tech='postgresql'] { color: var(--brand-postgresql); }
+  .portfolio-tech-icon[data-tech='mongodb'] { color: var(--brand-mongodb); }
+  .portfolio-tech-icon[data-tech='redis'] { color: var(--brand-redis); }
+  .portfolio-tech-icon[data-tech='prisma'] { color: var(--brand-prisma); }
+  .portfolio-tech-icon[data-tech='docker'] { color: var(--brand-docker); }
+  .portfolio-tech-icon[data-tech='git'] { color: var(--brand-git); }
+  .portfolio-tech-icon[data-tech='githubactions'] { color: var(--brand-githubactions); }
+  .portfolio-tech-icon[data-tech='linux'] { color: var(--brand-linux); }
+  .portfolio-tech-icon[data-tech='pytorch'] { color: var(--brand-pytorch); }
+  .portfolio-tech-icon[data-tech='scikitlearn'] { color: var(--brand-scikitlearn); }
+  .portfolio-tech-icon[data-tech='langchain'] { color: var(--brand-langchain); }
+  .portfolio-tech-icon[data-tech='huggingface'] { color: var(--brand-huggingface); }
+
   /* GitHub Heatmap Grid */
   .portfolio-heatmap-cell-sized {
     width: var(--token-heatmap-cell);
