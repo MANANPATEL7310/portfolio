@@ -27,6 +27,11 @@ export interface HeroMetaItem {
   href?: string
 }
 
+export interface ProfileBioLine {
+  text: string
+  highlight?: boolean
+}
+
 export interface ProfileData {
   name: string
   role: string
@@ -34,7 +39,7 @@ export interface ProfileData {
   avatarAlt: string
   sectionTitle: string
   aboutTitle: string
-  aboutBio: string
+  aboutBio: ProfileBioLine[]
   metaItems: HeroMetaItem[]
   resume: {
     label: string

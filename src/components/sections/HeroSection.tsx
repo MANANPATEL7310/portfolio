@@ -91,9 +91,18 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             <h2 className="portfolio-card-title text-xs capitalize">
               {profile.aboutTitle}
             </h2>
-            <p className="portfolio-body-text text-xs sm:text-sm">
-              {profile.aboutBio}
-            </p>
+            <ul className="list-disc pl-5 flex flex-col gap-1.5 m-0">
+              {profile.aboutBio.map((line, idx) => (
+                <li
+                  key={idx}
+                  className={`portfolio-body-text text-xs sm:text-sm ${
+                    line.highlight ? 'font-semibold text-primary' : ''
+                  }`.trim()}
+                >
+                  {line.text}
+                </li>
+              ))}
+            </ul>
           </Card>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">

@@ -3,13 +3,23 @@ import profileAvatar from '@/assets/profile/Passport-size-professional.png'
 
 export const profileData: ProfileData = {
   name: 'Manan Patel',
-  role: 'AI / ML  &  Software Engineer',
+  role: 'AI/ML & Software Engineer',
   avatarUrl: profileAvatar,
   avatarAlt: 'Manan Patel portrait',
   sectionTitle: 'Hero Section',
   aboutTitle: 'about me',
-  aboutBio:
-    'Software Engineer specializing in AI/ML integration, scalable system design, and algorithmic problem solving—applying full-stack engineering experience to build reliable, intelligent products.',
+  aboutBio: [
+    {
+      text: 'I am a pre-final year student at Adani University.',
+    },
+    {
+      text: 'Software Engineer focused on AI/ML systems and intelligent applications, backed by strong foundations in Data Structures & Algorithms, System Design, and end-to-end product development.',
+    },
+    {
+      text: 'Currently focused on seeking impactful opportunities and building real-world projects in AI/ML and Deep Learning.',
+      highlight: true,
+    },
+  ],
   metaItems: [
     {
       id: 'location',
@@ -42,26 +52,26 @@ export const profileData: ProfileData = {
     {
       id: 'github',
       label: 'github',
-      href: 'https://github.com/mananpatel',
-      handle: '@mananpatel',
+      href: 'https://github.com/MANANPATEL7310',
+      handle: '@MANANPATEL7310',
     },
     {
       id: 'linkedin',
       label: 'linkedin',
-      href: 'https://linkedin.com/in/mananpatel',
-      handle: 'in/mananpatel',
+      href: 'https://www.linkedin.com/in/manan-patel-753560348/',
+      handle: 'in/manan-patel-753560348/',
     },
     {
       id: 'email',
       label: 'email',
-      href: 'mailto:mananpatel@example.com',
-      handle: 'mananpatel@example.com',
+      href: 'mailto:mananpatel7310@gmail.com',
+      handle: 'mananpatel7310@gmail.com',
     },
     {
       id: 'twitter',
       label: 'twitter',
-      href: 'https://x.com/mananpatel',
-      handle: '@mananpatel',
+      href: 'https://x.com/MANANPATEL5079',
+      handle: '@MANANPATEL5079',
     },
   ],
 }

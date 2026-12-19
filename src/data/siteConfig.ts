@@ -28,7 +28,7 @@ export const siteConfig: SiteConfig = {
     '/': {
       title: 'Manan Patel — Portfolio',
       description:
-        'Full-stack developer portfolio showcasing projects, GitHub activity, DSA progress, learning notes, and certificates.',
+        'AI/ML & Software Engineer portfolio showcasing AI/ML projects, GitHub activity, DSA & System Design progress, learning notes, and certificates.',
     },
     '/projects': {
       title: 'Projects — Manan Patel',

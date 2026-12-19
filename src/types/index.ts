@@ -30,6 +30,7 @@ export type {
   LearningArticle,
   LearningSectionData,
   PortfolioStore,
+  ProfileBioLine,
   ProfileData,
   ProjectCategory,
   ProjectItem,
