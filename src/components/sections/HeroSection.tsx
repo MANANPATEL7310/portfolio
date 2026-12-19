@@ -1,5 +1,11 @@
-import { FileText, GraduationCap, Mail, MapPin, User } from 'lucide-react'
-import { Button, Card, SocialIcon } from '@/components/common'
+import { useState } from 'react'
+import { Expand, FileText, GraduationCap, Mail, MapPin, User } from 'lucide-react'
+import {
+  Button,
+  Card,
+  ImageViewerModal,
+  SocialIcon,
+} from '@/components/common'
 import { usePortfolio } from '@/hooks'
 import type { HeroMetaItem } from '@/types'
 
@@ -16,18 +22,29 @@ function MetaIcon({ id }: { id: HeroMetaItem['id'] }) {
 export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const { store } = usePortfolio()
   const { profile, siteConfig } = store
+  const [isAvatarModalOpen, setIsAvatarModalOpen] = useState(false)
 
   return (
     <section className="portfolio-section" aria-labelledby="hero-heading">
       <div className="flex flex-col md:flex-row gap-5 items-start">
-        <div className="portfolio-avatar-frame mx-auto md:mx-0">
-          {profile.avatarUrl ? (
+        {profile.avatarUrl ? (
+          <button
+            type="button"
+            onClick={() => setIsAvatarModalOpen(true)}
+            aria-label={`View ${profile.name} photo`}
+            className="portfolio-avatar-frame portfolio-avatar-interactive mx-auto md:mx-0"
+          >
             <img
               src={profile.avatarUrl}
               alt={profile.avatarAlt}
-              className="h-full w-full object-cover"
+              className="portfolio-avatar-img h-full w-full object-cover object-top"
             />
-          ) : (
+            <span className="portfolio-avatar-hint" aria-hidden="true">
+              <Expand className="size-3" />
+            </span>
+          </button>
+        ) : (
+          <div className="portfolio-avatar-frame mx-auto md:mx-0">
             <div className="flex flex-col items-center justify-center gap-1.5 text-center px-3">
               <User className="size-8 text-accent" aria-hidden="true" />
               <span className="text-sm font-semibold tracking-wider text-primary">
@@ -35,8 +52,8 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               </span>
               <span className="portfolio-muted-text">{profile.role}</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="flex-1 w-full flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -105,6 +122,15 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
           </div>
         </div>
       </div>
+
+      <ImageViewerModal
+        isOpen={isAvatarModalOpen}
+        onClose={() => setIsAvatarModalOpen(false)}
+        title={profile.name}
+        subtitle={profile.role}
+        imageUrl={profile.avatarUrl}
+        imageAlt={profile.avatarAlt}
+      />
     </section>
   )
 }

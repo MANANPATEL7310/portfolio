@@ -110,6 +110,8 @@
   --token-modal-max-w: 56rem;
   --token-modal-max-h: 90dvh;
   --token-pdf-frame-h: 70dvh;
+  --token-image-modal-max-w: 28rem;
+  --token-image-preview-max-h: 65dvh;
   --token-overlay-blur: 4px;
   --token-avatar-size: 9.5rem;
   --token-project-preview-h: 9rem;

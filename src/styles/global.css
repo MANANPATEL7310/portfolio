@@ -339,11 +339,67 @@
     height: var(--token-pdf-frame-h);
   }
 
+  .portfolio-image-modal {
+    max-width: min(var(--token-image-modal-max-w), calc(100dvw - 2 * var(--token-page-gutter)));
+  }
+
+  .portfolio-image-preview {
+    @apply block mx-auto rounded-md border border-border object-contain;
+    max-height: var(--token-image-preview-max-h);
+    max-width: 100%;
+    width: auto;
+    height: auto;
+  }
+
   /* Hero Avatar & Project Preview */
   .portfolio-avatar-frame {
-    @apply rounded-lg border border-border bg-card overflow-hidden flex items-center justify-center shrink-0;
+    @apply relative rounded-lg border border-border bg-card overflow-hidden flex items-center justify-center shrink-0;
     width: var(--token-avatar-size);
     height: var(--token-avatar-size);
+  }
+
+  .portfolio-avatar-interactive {
+    @apply cursor-pointer p-0;
+    transition:
+      border-color var(--token-transition-fast),
+      box-shadow var(--token-transition-fast);
+  }
+
+  .portfolio-avatar-interactive:hover,
+  .portfolio-avatar-interactive:focus-visible {
+    border-color: var(--palette-accent);
+    box-shadow: var(--palette-shadow-elevated);
+  }
+
+  .portfolio-avatar-img {
+    transition: transform var(--token-transition-base);
+  }
+
+  .portfolio-avatar-interactive:hover .portfolio-avatar-img,
+  .portfolio-avatar-interactive:focus-visible .portfolio-avatar-img {
+    transform: scale(1.05);
+  }
+
+  .portfolio-avatar-hint {
+    @apply absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-xs bg-section/90 border border-border px-1.5 py-1 text-primary opacity-0 pointer-events-none;
+    font-size: var(--token-text-badge);
+    transition: opacity var(--token-transition-fast);
+  }
+
+  .portfolio-avatar-interactive:hover .portfolio-avatar-hint,
+  .portfolio-avatar-interactive:focus-visible .portfolio-avatar-hint {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-avatar-img {
+      transition: none;
+    }
+
+    .portfolio-avatar-interactive:hover .portfolio-avatar-img,
+    .portfolio-avatar-interactive:focus-visible .portfolio-avatar-img {
+      transform: none;
+    }
   }
 
   .portfolio-project-preview {

@@ -3,29 +3,29 @@ import profileAvatar from '@/assets/profile/Passport-size-professional.png'
 
 export const profileData: ProfileData = {
   name: 'Manan Patel',
-  role: 'Full-Stack Developer',
+  role: 'AI / ML  &  Software Engineer',
   avatarUrl: profileAvatar,
   avatarAlt: 'Manan Patel portrait',
   sectionTitle: 'Hero Section',
   aboutTitle: 'about me',
   aboutBio:
-    'Full-Stack Developer passionate about crafting clean, scalable web applications, thoughtful user interfaces, and reliable backend systems.',
+    'Software Engineer specializing in AI/ML integration, scalable system design, and algorithmic problem solving—applying full-stack engineering experience to build reliable, intelligent products.',
   metaItems: [
     {
       id: 'location',
       label: 'Location',
-      value: 'Gujarat, India',
+      value: 'Ahmedabad, Gujarat, India',
     },
     {
       id: 'email',
       label: 'Email',
-      value: 'mananpatel@example.com',
-      href: 'mailto:mananpatel@example.com',
+      value: 'mananpatel7310@gmail.com',
+      href: 'mailto:mananpatel7310@gmail.com',
     },
     {
       id: 'studying',
-      label: 'Studying at',
-      value: 'Gujarat Technological University',
+      label: 'Studying',
+      value: 'CSE (AI-ML) @ Adani University',
     },
   ],
   resume: {
