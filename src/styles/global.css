@@ -365,6 +365,16 @@
     box-shadow: var(--palette-shadow-elevated);
   }
 
+  .portfolio-tech-grid {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  @variant sm {
+    .portfolio-tech-grid {
+      grid-template-columns: repeat(var(--tech-cols, 4), minmax(0, 1fr));
+    }
+  }
+
   /* GitHub Heatmap Grid */
   .portfolio-heatmap-cell-sized {
     width: var(--token-heatmap-cell);
