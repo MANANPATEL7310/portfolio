@@ -66,6 +66,7 @@ export interface ExperienceItem {
   title: string
   organization: string
   subtitle: string
+  grade?: string
   timeline: string
   location: string
   detailsTitle: string

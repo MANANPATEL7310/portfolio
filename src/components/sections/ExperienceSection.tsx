@@ -38,7 +38,12 @@ export function ExperienceSection() {
                 <h2 className="portfolio-card-title">{entry.organization}</h2>
                 <p className="portfolio-body-text text-xs mt-0.5">{entry.subtitle}</p>
               </div>
-              <span className="portfolio-badge">{entry.title}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                {entry.grade ? (
+                  <span className="portfolio-badge-accent">{entry.grade}</span>
+                ) : null}
+                <span className="portfolio-badge">{entry.title}</span>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 portfolio-muted-text">

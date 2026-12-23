@@ -12,6 +12,7 @@ export const experienceData: ExperienceSectionData = {
       title: 'University',
       organization: 'Adani University',
       subtitle: 'B.Tech. in CSE (AI & ML)',
+      grade: 'CGPA: 8.90',
       timeline: '2024 - 2028',
       location: 'Ahmedabad, Gujarat, India',
       detailsTitle: 'Details',
