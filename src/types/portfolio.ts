@@ -233,6 +233,7 @@ export interface CertificateItem {
   issueDate: string
   pdfUrl: string | null
   fileName: string
+  skills?: string[]
   credentialId?: string
   credentialUrl?: string
 }

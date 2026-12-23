@@ -407,6 +407,43 @@
     height: var(--token-project-preview-h);
   }
 
+  .portfolio-cert-preview {
+    @apply relative w-full rounded-sm border border-border bg-input/60 overflow-hidden flex items-center justify-center;
+    aspect-ratio: var(--token-cert-preview-ratio);
+  }
+
+  .portfolio-cert-canvas {
+    @apply w-full h-full object-cover object-top;
+    transition: transform var(--token-transition-base);
+  }
+
+  .portfolio-cert-card:hover .portfolio-cert-canvas,
+  .portfolio-cert-card:focus-visible .portfolio-cert-canvas {
+    transform: scale(1.03);
+  }
+
+  .portfolio-cert-hover-badge {
+    @apply absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-xs bg-section/90 border border-border px-2 py-0.5 text-primary opacity-0 pointer-events-none;
+    font-size: var(--token-text-badge);
+    transition: opacity var(--token-transition-fast);
+  }
+
+  .portfolio-cert-card:hover .portfolio-cert-hover-badge,
+  .portfolio-cert-card:focus-visible .portfolio-cert-hover-badge {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-cert-canvas {
+      transition: none;
+    }
+
+    .portfolio-cert-card:hover .portfolio-cert-canvas,
+    .portfolio-cert-card:focus-visible .portfolio-cert-canvas {
+      transform: none;
+    }
+  }
+
   .portfolio-tech-tile {
     @apply bg-card border border-border rounded-md shadow-card flex flex-col items-center justify-center gap-2.5 py-5 px-2 min-w-0 text-center;
     transition:
