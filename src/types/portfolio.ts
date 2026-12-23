@@ -78,7 +78,13 @@ export interface ExperienceSectionData {
   items: ExperienceItem[]
 }
 
-export type TechCategoryId = 'frontend' | 'backend' | 'database' | 'devops' | 'aiml'
+export type TechCategoryId =
+  | 'frontend'
+  | 'backend'
+  | 'database'
+  | 'devops'
+  | 'aiml'
+  | 'languages'
 
 export interface TechCategoryTab {
   id: TechCategoryId
@@ -94,6 +100,7 @@ export interface TechStackItem {
 
 export interface TechStackSectionData {
   sectionTitle: string
+  defaultTab?: TechCategoryId
   tabs: TechCategoryTab[]
   items: TechStackItem[]
 }
@@ -145,6 +152,7 @@ export interface DsaStatsPayload {
 
 export interface DsaSectionData {
   sectionTitle: string
+  languageTag?: string
   username: string
   profileUrl: string
   apiEndpointBase: string

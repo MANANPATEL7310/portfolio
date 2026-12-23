@@ -1,5 +1,6 @@
+import { FaJava } from 'react-icons/fa6'
 import { ExternalLink, Flame, Layers, RefreshCw, Trophy } from 'lucide-react'
-import { Badge, Card, SectionHeader } from '@/components/common'
+import { Badge, Card } from '@/components/common'
 import { useLeetCodeStats } from '@/hooks'
 
 export function DsaSection() {
@@ -22,11 +23,17 @@ export function DsaSection() {
   return (
     <section className="portfolio-section" aria-labelledby="dsa-heading">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <SectionHeader
-          title={config.sectionTitle}
-          headingId="dsa-heading"
-          className="mb-0"
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="dsa-heading" className="portfolio-section-title">
+            {config.sectionTitle}
+          </h2>
+          {config.languageTag ? (
+            <span className="portfolio-badge-accent inline-flex items-center gap-1">
+              <FaJava className="size-3" aria-hidden="true" />
+              <span>{config.languageTag}</span>
+            </span>
+          ) : null}
+        </div>
 
         <div className="flex items-center gap-2">
           <Badge variant={statusVariant}>{statusLabel}</Badge>

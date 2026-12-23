@@ -5,9 +5,9 @@ import type { TechCategoryId } from '@/types'
 
 export function TechStackSection() {
   const { store } = usePortfolio()
-  const { sectionTitle, tabs, items } = store.techStack
+  const { sectionTitle, defaultTab, tabs, items } = store.techStack
   const [activeCategory, setActiveCategory] = useState<TechCategoryId>(
-    tabs[0]?.id ?? 'frontend',
+    defaultTab ?? tabs[0]?.id ?? 'aiml',
   )
 
   const filteredItems = useMemo(
@@ -46,7 +46,9 @@ export function TechStackSection() {
         {filteredItems.map((tech) => (
           <div key={tech.id} className="portfolio-tech-tile">
             <TechIcon iconKey={tech.iconKey} className="size-7" />
-            <span className="portfolio-card-title text-xs">{tech.name}</span>
+            <span className="portfolio-card-title text-xs leading-tight break-words max-w-full">
+              {tech.name}
+            </span>
           </div>
         ))}
       </div>

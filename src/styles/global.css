@@ -408,7 +408,7 @@
   }
 
   .portfolio-tech-tile {
-    @apply bg-card border border-border rounded-md shadow-card flex flex-col items-center justify-center gap-2.5 py-5 px-3 text-center;
+    @apply bg-card border border-border rounded-md shadow-card flex flex-col items-center justify-center gap-2.5 py-5 px-2 min-w-0 text-center;
     transition:
       background-color var(--token-transition-fast),
       border-color var(--token-transition-fast),
@@ -460,6 +460,30 @@
   .portfolio-tech-icon[data-tech='scikitlearn'] { color: var(--brand-scikitlearn); }
   .portfolio-tech-icon[data-tech='langchain'] { color: var(--brand-langchain); }
   .portfolio-tech-icon[data-tech='huggingface'] { color: var(--brand-huggingface); }
+  .portfolio-tech-icon[data-tech='flask'] { color: var(--brand-flask); }
+  .portfolio-tech-icon[data-tech='mysql'] { color: var(--brand-mysql); }
+  .portfolio-tech-icon[data-tech='supabase'] { color: var(--brand-supabase); }
+  .portfolio-tech-icon[data-tech='sqlite'] { color: var(--brand-sqlite); }
+  .portfolio-tech-icon[data-tech='firebase'] { color: var(--brand-firebase); }
+  .portfolio-tech-icon[data-tech='aws'] { color: var(--brand-aws); }
+  .portfolio-tech-icon[data-tech='gcp'] { color: var(--brand-gcp); }
+  .portfolio-tech-icon[data-tech='github'] { color: var(--brand-github); }
+  .portfolio-tech-icon[data-tech='vercel'] { color: var(--brand-vercel); }
+  .portfolio-tech-icon[data-tech='render'] { color: var(--brand-render); }
+  .portfolio-tech-icon[data-tech='postman'] { color: var(--brand-postman); }
+  .portfolio-tech-icon[data-tech='opencv'] { color: var(--brand-opencv); }
+  .portfolio-tech-icon[data-tech='gemini'] { color: var(--brand-gemini); }
+  .portfolio-tech-icon[data-tech='groq'] { color: var(--brand-groq); }
+  .portfolio-tech-icon[data-tech='streamlit'] { color: var(--brand-streamlit); }
+  .portfolio-tech-icon[data-tech='seaborn'] { color: var(--brand-seaborn); }
+  .portfolio-tech-icon[data-tech='ollama'] { color: var(--brand-ollama); }
+  .portfolio-tech-icon[data-tech='modal'] { color: var(--brand-modal); }
+  .portfolio-tech-icon[data-tech='cloudflare'] { color: var(--brand-cloudflare); }
+  .portfolio-tech-icon[data-tech='duckduckgo'] { color: var(--brand-duckduckgo); }
+  .portfolio-tech-icon[data-tech='langgraph'] { color: var(--brand-langgraph); }
+  .portfolio-tech-icon[data-tech='n8n'] { color: var(--brand-n8n); }
+  .portfolio-tech-icon[data-tech='java'] { color: var(--brand-java); }
+  .portfolio-tech-icon[data-tech='c'] { color: var(--brand-c); }
 
   /* GitHub Heatmap Grid */
   .portfolio-heatmap-cell-sized {

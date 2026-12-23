@@ -3,7 +3,8 @@ import type { DsaSectionData } from '@/types'
 const leetcodeUsername = (import.meta.env.VITE_LEETCODE_USERNAME ?? '').trim()
 
 export const dsaData: DsaSectionData = {
-  sectionTitle: 'DSA section',
+  sectionTitle: 'DSA Section',
+  languageTag: '(DSA in Java)',
   username: leetcodeUsername,
   profileUrl: leetcodeUsername
     ? `https://leetcode.com/u/${leetcodeUsername}/`
