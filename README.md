@@ -1,32 +1,27 @@
-# Manan Patel — Portfolio
+# Manan Patel
 
-Personal portfolio for **Manan Patel** (AI/ML & Software Engineer), built around a centralized TypeScript data store (`src/data/`) and tokenized Light/Dark design system (`src/styles/tokens.css`).
+**AI/ML & Software Engineer** · Pre-final year B.Tech. CSE (AI & ML) @ Adani University  
+🌐 **Live Portfolio:** [manan-patel.me](https://manan-patel.me)
 
-## Features
+---
 
-- **Centralized Content Store:** Typed data modules under `src/data/` for profile, education/experience, tech stack, DSA stats, projects, Markdown learning notes, certificates, and contact links.
-- **Live Integrations with Daily Cache:** GitHub contributions heatmap and LeetCode DSA statistics cached in `localStorage` with background refresh, plus Web3Forms contact submission.
-- **Interactive Viewers:** Built-in PDF modal for resume and certificates (`pdfjs-dist`), and Markdown + Mermaid diagram reader for learning notes.
-- **Dark / Light Theme:** Tokenized palette with zero-flash initial theme resolution.
+## About Me
 
-## Development
+- Pre-final year **B.Tech. in Computer Science & Engineering (AI & ML)** student at **Adani University** (`CGPA: 8.90`, 2024–2028), based in Ahmedabad, Gujarat, India.
+- Focused on **AI/ML systems, Deep Learning, and intelligent applications**, backed by strong foundations in **Data Structures & Algorithms (Java)**, **System Design**, and end-to-end full-stack engineering.
+- Currently seeking technical internships and impactful software/AI-ML engineering opportunities.
 
-```bash
-npm install
-npm run dev
-```
+## Inside This Portfolio
 
-## Environment Variables
+- **Projects:** Full-stack platforms, AI/ML builds, hackathon prototypes, and focused engineering work.
+- **Live Coding Activity:** GitHub contribution activity and LeetCode DSA progress.
+- **Learning Notes:** Personal technical notes and visual diagrams across AI/ML, Backend, DSA, Networking, Java, and JavaScript.
+- **Resume & Certificates:** Direct PDF resume and verified credentials.
 
-Configure these in `.env` (or Vercel Project Settings) based on `.env.example`:
+## Connect
 
-- `VITE_GITHUB_USERNAME`
-- `VITE_LEETCODE_USERNAME`
-- `VITE_WEB3FORMS_ACCESS_KEY`
-
-## Build & Lint
-
-```bash
-npm run lint
-npm run build
-```
+- **Portfolio:** [manan-patel.me](https://manan-patel.me)
+- **GitHub:** [@MANANPATEL7310](https://github.com/MANANPATEL7310)
+- **LinkedIn:** [Manan Patel](https://www.linkedin.com/in/manan-patel-753560348/)
+- **X (Twitter):** [@MANANPATEL5079](https://x.com/MANANPATEL5079)
+- **Email:** [mananpatel7310@gmail.com](mailto:mananpatel7310@gmail.com)
