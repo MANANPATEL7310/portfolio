@@ -52,9 +52,14 @@ export const learningData: LearningSectionData = {
   viewAllLabel: 'All writings',
   viewAllPath: '/learning',
   homeLimit: 3,
+  pageSize: 9,
   pageTitle: 'Learning & Technical Notes',
   pageSubtitle:
     'Visual engineering notes and guides covering AI/ML, Backend, DSA, Web & Computer Networking, Java, and JavaScript.',
+  searchLabel: 'Search learning notes',
+  searchPlaceholder: 'Search notes by title, topic, or tag...',
+  loadMoreLabel: 'Load more',
+  noResultsMessage: 'No matching notes found. Try another keyword or section.',
   categories: [
     { id: 'all', label: 'All' },
     { id: 'AI/ML', label: 'AI/ML' },

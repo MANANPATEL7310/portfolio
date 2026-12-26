@@ -229,8 +229,13 @@ export interface LearningSectionData {
   viewAllLabel: string
   viewAllPath: RoutePath
   homeLimit: number
+  pageSize: number
   pageTitle: string
   pageSubtitle: string
+  searchLabel: string
+  searchPlaceholder: string
+  loadMoreLabel: string
+  noResultsMessage: string
   categories: LearningCategoryTab[]
   emptyCategoryMessage: string
   backToLearningLabel: string
