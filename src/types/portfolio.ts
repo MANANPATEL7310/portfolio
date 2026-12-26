@@ -194,13 +194,28 @@ export interface ProjectsSectionData {
   items: ProjectItem[]
 }
 
+export type LearningCategoryId =
+  | 'all'
+  | 'AI/ML'
+  | 'Backend'
+  | 'DSA'
+  | 'Web Networking'
+  | 'Computer Networking'
+  | 'Java Cheat Sheet'
+  | 'JavaScript'
+
+export interface LearningCategoryTab {
+  id: LearningCategoryId
+  label: string
+}
+
 export interface LearningArticle {
   id: string
   slug: string
   title: string
   date: string
   readTime: string
-  category: string
+  category: Exclude<LearningCategoryId, 'all'>
   tags: string[]
   summary: string
   markdownUrl: string | null
@@ -216,6 +231,8 @@ export interface LearningSectionData {
   homeLimit: number
   pageTitle: string
   pageSubtitle: string
+  categories: LearningCategoryTab[]
+  emptyCategoryMessage: string
   backToLearningLabel: string
   backToHomeLabel: string
   loadingMarkdownLabel: string

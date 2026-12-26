@@ -19,16 +19,6 @@ export const certificatesData: CertificatesSectionData = {
       fileName: 'certificate-prime-aiml.pdf',
     },
     {
-      id: 'cert-dsa-java',
-      title: 'Alpha DSA with Java',
-      issuer: 'Apna College',
-      locationOrPlatform: 'Online',
-      issueDate: '2026',
-      skills: ['DSA', 'Java', 'Algorithms'],
-      pdfUrl: '/certificates/DSA-Java-apnaCollege-certificate.pdf',
-      fileName: 'DSA-Java-apnaCollege-certificate.pdf',
-    },
-    {
       id: 'cert-delta-webdev',
       title: 'Delta Full-Stack Web Development',
       issuer: 'Apna College',
@@ -38,5 +28,16 @@ export const certificatesData: CertificatesSectionData = {
       pdfUrl: '/certificates/Delta%20Web%20Development%20Certificate.pdf',
       fileName: 'Delta-Web-Development-Certificate.pdf',
     },
+    {
+      id: 'cert-dsa-java',
+      title: 'Alpha DSA with Java',
+      issuer: 'Apna College',
+      locationOrPlatform: 'Online',
+      issueDate: '2026',
+      skills: ['DSA', 'Java', 'Algorithms'],
+      pdfUrl: '/certificates/DSA-Java-apnaCollege-certificate.pdf',
+      fileName: 'DSA-Java-apnaCollege-certificate.pdf',
+    },
+
   ],
 }

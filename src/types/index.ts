@@ -28,6 +28,8 @@ export type {
   GithubSectionData,
   HeroMetaItem,
   LearningArticle,
+  LearningCategoryId,
+  LearningCategoryTab,
   LearningSectionData,
   PortfolioStore,
   ProfileBioLine,
