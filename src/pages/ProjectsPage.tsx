@@ -46,7 +46,7 @@ export function ProjectsPage() {
       ) : (
         <Card className="text-center py-10">
           <p className="portfolio-muted-text">
-            No projects found in this category yet.
+            {store.projects.emptyCategoryMessage}
           </p>
         </Card>
       )}

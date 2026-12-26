@@ -23,7 +23,7 @@ export const certificatesData: CertificatesSectionData = {
       title: 'Delta Full-Stack Web Development',
       issuer: 'Apna College',
       locationOrPlatform: 'Online',
-      issueDate: '2026',
+      issueDate: '2025',
       skills: ['Full-Stack', 'React', 'Node.js'],
       pdfUrl: '/certificates/Delta%20Web%20Development%20Certificate.pdf',
       fileName: 'Delta-Web-Development-Certificate.pdf',

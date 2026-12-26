@@ -1,4 +1,4 @@
-import { ExternalLink, FolderGit2 } from 'lucide-react'
+import { ExternalLink, ImageOff } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa6'
 import type { ProjectItem } from '@/types'
 import { Badge } from './Badge'
@@ -21,14 +21,12 @@ export function ProjectCard({
             src={project.thumbnailUrl}
             alt={project.title}
             loading="lazy"
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-top"
           />
         ) : (
-          <div className="flex flex-col items-center gap-2 px-4 text-center">
-            <FolderGit2 className="size-6 text-accent" aria-hidden="true" />
-            <span className="portfolio-muted-text font-mono truncate max-w-full">
-              {project.slug}
-            </span>
+          <div className="flex flex-col items-center gap-1.5 px-4 text-center">
+            <ImageOff className="size-6 text-muted" aria-hidden="true" />
+            <span className="portfolio-muted-text">No preview image</span>
           </div>
         )}
       </div>

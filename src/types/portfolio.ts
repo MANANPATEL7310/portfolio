@@ -166,7 +166,12 @@ export interface DsaSectionData {
   fallback: DsaStatsPayload
 }
 
-export type ProjectCategory = 'all' | 'fullstack' | 'frontend' | 'backend' | 'aiml'
+export type ProjectCategory =
+  | 'all'
+  | 'fullstack'
+  | 'aiml'
+  | 'hackathon'
+  | 'small-task'
 
 export interface ProjectItem {
   id: string
@@ -190,6 +195,7 @@ export interface ProjectsSectionData {
   homeLimit: number
   pageTitle: string
   pageSubtitle: string
+  emptyCategoryMessage: string
   filterCategories: { id: ProjectCategory; label: string }[]
   items: ProjectItem[]
 }
