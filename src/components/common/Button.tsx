@@ -18,6 +18,7 @@ type NativeButtonProps = BaseButtonProps &
 type RouterLinkButtonProps = BaseButtonProps & {
   to: string
   href?: undefined
+  state?: unknown
   onClick?: () => void
   'aria-label'?: string
 }
@@ -51,9 +52,15 @@ export function Button({
   const classes = `${VARIANT_CLASS[variant]} ${className}`.trim()
 
   if ('to' in rest && rest.to !== undefined) {
-    const { to, onClick, 'aria-label': ariaLabel } = rest
+    const { to, state, onClick, 'aria-label': ariaLabel } = rest
     return (
-      <Link to={to} onClick={onClick} aria-label={ariaLabel} className={classes}>
+      <Link
+        to={to}
+        state={state}
+        onClick={onClick}
+        aria-label={ariaLabel}
+        className={classes}
+      >
         {children}
       </Link>
     )

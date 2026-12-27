@@ -1,18 +1,14 @@
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { SectionHeader, Tabs, TechIcon } from '@/components/common'
 import { usePortfolio } from '@/hooks'
-import type { TechCategoryId } from '@/types'
 
 export function TechStackSection() {
-  const { store } = usePortfolio()
-  const { sectionTitle, defaultTab, tabs, items } = store.techStack
-  const [activeCategory, setActiveCategory] = useState<TechCategoryId>(
-    defaultTab ?? tabs[0]?.id ?? 'aiml',
-  )
+  const { store, techStackTab, setTechStackTab } = usePortfolio()
+  const { sectionTitle, tabs, items } = store.techStack
 
   const filteredItems = useMemo(
-    () => items.filter((item) => item.category === activeCategory),
-    [items, activeCategory],
+    () => items.filter((item) => item.category === techStackTab),
+    [items, techStackTab],
   )
 
   // Keep mobile at 2 columns and cap laptop/desktop at max 2 rows with balanced column widths
@@ -29,8 +25,8 @@ export function TechStackSection() {
 
       <Tabs
         items={tabs}
-        activeId={activeCategory}
-        onChange={setActiveCategory}
+        activeId={techStackTab}
+        onChange={setTechStackTab}
         ariaLabel="Tech stack categories"
         idPrefix="tech-stack"
         fullWidth
@@ -39,7 +35,7 @@ export function TechStackSection() {
 
       <div
         role="tabpanel"
-        aria-labelledby={`tech-stack-tab-${activeCategory}`}
+        aria-labelledby={`tech-stack-tab-${techStackTab}`}
         style={gridStyle}
         className="portfolio-tech-grid"
       >

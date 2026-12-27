@@ -1,25 +1,23 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Calendar, MapPin } from 'lucide-react'
 import { Card, Tabs } from '@/components/common'
 import { usePortfolio } from '@/hooks'
-import type { ExperienceTabId } from '@/types'
 
 export function ExperienceSection() {
-  const { store } = usePortfolio()
+  const { store, experienceTab, setExperienceTab } = usePortfolio()
   const { tabs, items } = store.experience
-  const [activeTab, setActiveTab] = useState<ExperienceTabId>(tabs[0]?.id ?? 'education')
 
   const visibleItems = useMemo(
-    () => items.filter((item) => item.type === activeTab),
-    [items, activeTab],
+    () => items.filter((item) => item.type === experienceTab),
+    [items, experienceTab],
   )
 
   return (
     <section className="portfolio-section" aria-label="Education and Work experience">
       <Tabs
         items={tabs}
-        activeId={activeTab}
-        onChange={setActiveTab}
+        activeId={experienceTab}
+        onChange={setExperienceTab}
         ariaLabel="Experience category"
         idPrefix="experience"
         fullWidth
@@ -28,7 +26,7 @@ export function ExperienceSection() {
 
       <div
         role="tabpanel"
-        aria-labelledby={`experience-tab-${activeTab}`}
+        aria-labelledby={`experience-tab-${experienceTab}`}
         className="flex flex-col gap-3"
       >
         {visibleItems.map((entry) => (

@@ -1,28 +1,76 @@
-import { useId, useMemo, useState } from 'react'
+import { useId, useMemo } from 'react'
 import { ArrowRight, BookOpen, Search, X } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { Badge, Button, Card, SectionHeader, Tabs } from '@/components/common'
 import { usePortfolio } from '@/hooks'
 import type { LearningCategoryId } from '@/types'
 
+function parseVisibleCount(raw: string | null, pageSize: number): number {
+  if (!raw) return pageSize
+  const parsed = Number.parseInt(raw, 10)
+  if (!Number.isFinite(parsed) || parsed < pageSize) return pageSize
+  return parsed
+}
+
 export function LearningPage() {
   const { store } = usePortfolio()
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { learning } = store
   const searchInputId = useId()
 
-  const [selectedCategory, setSelectedCategory] = useState<LearningCategoryId>('all')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [visibleCount, setVisibleCount] = useState(learning.pageSize)
+  const categoryParam = searchParams.get('category')
+  const selectedCategory: LearningCategoryId = learning.categories.some(
+    (category) => category.id === categoryParam,
+  )
+    ? (categoryParam as LearningCategoryId)
+    : 'all'
+  const searchQuery = searchParams.get('q') ?? ''
+  const visibleCount = parseVisibleCount(
+    searchParams.get('count'),
+    learning.pageSize,
+  )
+
+  const updateParams = (updates: {
+    category?: LearningCategoryId
+    q?: string
+    count?: number
+  }) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+
+        if (updates.category !== undefined) {
+          if (updates.category === 'all') next.delete('category')
+          else next.set('category', updates.category)
+        }
+
+        if (updates.q !== undefined) {
+          if (updates.q.length === 0) next.delete('q')
+          else next.set('q', updates.q)
+        }
+
+        if (updates.count !== undefined) {
+          if (updates.count <= learning.pageSize) next.delete('count')
+          else next.set('count', String(updates.count))
+        }
+
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const handleCategoryChange = (category: LearningCategoryId) => {
-    setSelectedCategory(category)
-    setVisibleCount(learning.pageSize)
+    updateParams({ category, count: learning.pageSize })
   }
 
   const handleSearchChange = (value: string) => {
-    setSearchQuery(value)
-    setVisibleCount(learning.pageSize)
+    updateParams({ q: value, count: learning.pageSize })
+  }
+
+  const handleLoadMore = () => {
+    updateParams({ count: visibleCount + learning.pageSize })
   }
 
   const filteredArticles = useMemo(() => {
@@ -117,7 +165,7 @@ export function LearningPage() {
               <Card key={article.id} interactive as="article" className="p-0">
                 <Link
                   to={`/learning/${article.slug}`}
-                  state={{ from: pathname }}
+                  state={{ from: `${pathname}${search}` }}
                   className="w-full p-4 flex flex-col gap-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -152,12 +200,7 @@ export function LearningPage() {
 
             {remainingCount > 0 ? (
               <div className="pt-2 flex justify-center">
-                <Button
-                  variant="secondary"
-                  onClick={() =>
-                    setVisibleCount((prev) => prev + learning.pageSize)
-                  }
-                >
+                <Button variant="secondary" onClick={handleLoadMore}>
                   {learning.loadMoreLabel} ({remainingCount} remaining)
                 </Button>
               </div>

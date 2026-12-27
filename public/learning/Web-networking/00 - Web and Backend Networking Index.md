@@ -1,8 +1,7 @@
-# Web and Backend Networking — Phase 3
+# Web and Backend Networking 
 
 *A practical blog and study-note series for building modern web applications and understanding real-time communication.*
 
-This collection continues my existing [[How the Internet Works - Complete Networking Guide]]. Keep that original foundational guide separate. These notes concentrate on web/backend and WebRTC topics, not the entire cloud networking or cybersecurity curriculum.
 
 ## Reading order
 

@@ -3,7 +3,9 @@ import { portfolioStore } from '@/data'
 import type {
   ApiSyncStatus,
   DsaStatsPayload,
+  ExperienceTabId,
   GithubContributionsPayload,
+  TechCategoryId,
 } from '@/types'
 import { isCacheValid, readCachedEntry, writeCachedEntry } from '@/utils/cache'
 import { PortfolioContext, type LiveFeedState } from './portfolioContext'
@@ -89,6 +91,14 @@ export function PortfolioProvider({ children }: PortfolioProviderProps) {
   const [dsaState, setDsaState] = useState<LiveFeedState<DsaStatsPayload>>(
     getInitialDsaState,
   )
+  const [experienceTab, setExperienceTab] = useState<ExperienceTabId>(
+    portfolioStore.experience.tabs[0]?.id ?? 'education',
+  )
+  const [techStackTab, setTechStackTab] = useState<TechCategoryId>(
+    portfolioStore.techStack.defaultTab ??
+      portfolioStore.techStack.tabs[0]?.id ??
+      'aiml',
+  )
 
   const updateGithubData = useCallback((payload: GithubContributionsPayload) => {
     const { cache } = portfolioStore.siteConfig
@@ -129,14 +139,20 @@ export function PortfolioProvider({ children }: PortfolioProviderProps) {
       store: portfolioStore,
       githubState,
       dsaState,
+      experienceTab,
+      techStackTab,
       updateGithubData,
       setGithubStatus,
       updateDsaData,
       setDsaStatus,
+      setExperienceTab,
+      setTechStackTab,
     }),
     [
       githubState,
       dsaState,
+      experienceTab,
+      techStackTab,
       updateGithubData,
       setGithubStatus,
       updateDsaData,

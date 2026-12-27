@@ -71,8 +71,11 @@ export function LearningArticlePage() {
   }, [markdownUrl])
 
   const state = (location.state as LocationState | null) ?? null
-  const cameFromHome = state?.from === '/'
-  const backTarget = cameFromHome ? '/' : learning.viewAllPath
+  const from = state?.from
+  const hasSafeFrom =
+    typeof from === 'string' && from.startsWith('/') && !from.startsWith('//')
+  const cameFromHome = from === '/'
+  const backTarget = hasSafeFrom ? from : learning.viewAllPath
   const backLabel = cameFromHome
     ? learning.backToHomeLabel
     : learning.backToLearningLabel
@@ -102,7 +105,11 @@ export function LearningArticlePage() {
   return (
     <article className="portfolio-section flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button to={backTarget} variant="secondary">
+        <Button
+          to={backTarget}
+          state={hasSafeFrom ? { restoreScroll: true } : undefined}
+          variant="secondary"
+        >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>{backLabel}</span>
         </Button>
